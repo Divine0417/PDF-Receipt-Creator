@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Supermarket POS</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; display: flex; justify-content: center; padding: 40px; }
+        .pos-container { background: #fff; width: 100%; max-width: 600px; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #333; margin-bottom: 30px; }
+        .form-section { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        input, select { padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; }
+        .full-width { grid-column: span 2; }
+        .item-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; }
+        .btn { padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .add-btn { background: #007bff; color: white; width: 100%; margin-top: 10px; }
+        .gen-btn { background: #28a745; color: white; width: 100%; margin-top: 30px; font-size: 16px; }
+        .remove-btn { background: #dc3545; color: white; padding: 8px 12px; }
+        label { font-size: 12px; color: #666; margin-bottom: -10px; }
+    </style>
+</head>
+<body>
+    <div class="pos-container">
+        <h2>🛒 Store Receipt System</h2>
+        <form action="/generate" method="POST">
+            <div class="form-section">
+                <input type="text" name="company" placeholder="Supermarket Name" class="full-width" required>
+                <input type="text" name="address" placeholder="Store Address" class="full-width">
+                <input type="text" name="phone" placeholder="Phone Number">
+                <input type="text" name="cashier" placeholder="Cashier Name">
+                <input type="date" name="date" required class="full-width">
+            </div>
+
+            <hr>
+            <div id="items-box">
+                <div class="item-row">
+                    <input type="text" name="item_name[]" placeholder="Item Name" style="flex: 3;" required>
+                    <input type="number" name="item_qty[]" placeholder="Qty" style="flex: 1;" required>
+                    <input type="number" step="0.01" name="item_price[]" placeholder="Price" style="flex: 1;" required>
+                    <button type="button" class="btn remove-btn" onclick="this.parentElement.remove()">X</button>
+                </div>
+            </div>
+            
+            <button type="button" class="btn add-btn" onclick="addItem()">+ Add New Item</button>
+
+            <div class="form-section">
+                <div style="grid-column: span 1;">
+                    <label>Payment Method</label>
+                    <select name="payment_method" style="width: 100%; margin-top: 15px;">
+                        <option value="Cash">Cash</option>
+                        <option value="Transfer">Transfer</option>
+                        <option value="POS/Card">POS/Card</option>
+                    </select>
+                </div>
+                <div style="grid-column: span 1;">
+                    <label>Amount Paid</label>
+                    <input type="number" step="0.01" name="amt_paid" placeholder="Amount Received" style="width: 100%; margin-top: 15px;">
+                </div>
+            </div>
+
+            <button type="submit" class="btn gen-btn">Print Receipt & Save Records</button>
+        </form>
+    </div>
+
+    <script>
+        function addItem() {
+            const container = document.getElementById('items-box');
+            const div = document.createElement('div');
+            div.className = 'item-row';
+            div.innerHTML = `
+                <input type="text" name="item_name[]" placeholder="Item Name" style="flex: 3;" required>
+                <input type="number" name="item_qty[]" placeholder="Qty" style="flex: 1;" required>
+                <input type="number" step="0.01" name="item_price[]" placeholder="Price" style="flex: 1;" required>
+                <button type="button" class="btn remove-btn" onclick="this.parentElement.remove()">X</button>
+            `;
+            container.appendChild(div);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pro Receipt Gen</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; padding: 20px; }
+        .container { max-width: 700px; background: white; padding: 30px; border-radius: 12px; margin: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .input-group { display: flex; gap: 10px; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        input { padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        button { cursor: pointer; border-radius: 5px; font-weight: bold; }
+        .add-btn { background: #007bff; color: white; border: none; padding: 8px 15px; margin-bottom: 20px; }
+        .gen-btn { background: #28a745; color: white; border: none; padding: 15px; width: 100%; font-size: 1.1em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🧾 Professional Receipt Generator</h2>
+        <form action="/generate" method="post">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <input type="text" name="company" placeholder="Company Name" required>
+                <input type="text" name="phone" placeholder="Company Phone">
+                <input type="text" name="address" placeholder="Company Address" style="grid-column: span 2;">
+                <input type="text" name="customer" placeholder="Customer Name" required>
+                <input type="date" name="date" required>
+            </div>
+
+            <hr>
+            <h3>Items Purchased</h3>
+            <div id="item-list">
+                <div class="input-group">
+                    <input type="text" name="item_name[]" placeholder="Item Name" style="flex: 3;" required>
+                    <input type="number" name="item_qty[]" placeholder="Qty" style="flex: 1;" required>
+                    <input type="number" step="0.01" name="item_price[]" placeholder="Price" style="flex: 1;" required>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px;">
+                <div>
+                    <label>Tax Rate (%)</label>
+                    <input type="number" step="0.1" name="tax_rate" value="0">
+                </div>
+            <div>
+                
+        <label>Flat Discount (₦)</label>
+        <input type="number" step="0.01" name="discount" value="0">
+    </div>
+</div>
+            
+            <button type="button" class="add-btn" onclick="addItem()">+ Add Another Item</button>
+
+            <select name="payment" style="width: 100%; padding: 10px; margin-bottom: 20px;">
+                <option value="Cash">Cash</option>
+                <option value="Transfer">Transfer</option>
+                <option value="Card">Card</option>
+            </select>
+            
+            <button type="submit" class="gen-btn">Generate Official Receipt</button>
+        </form>
+    </div>
+
+    <script>
+        function addItem() {
+            const container = document.getElementById('item-list');
+            const newRow = document.createElement('div');
+            newRow.className = 'input-group';
+            newRow.innerHTML = `
+                <input type="text" name="item_name[]" placeholder="Item Name" style="flex: 3;" required>
+                <input type="number" name="item_qty[]" placeholder="Qty" style="flex: 1;" required>
+                <input type="number" step="0.01" name="item_price[]" placeholder="Price" style="flex: 1;" required>
+            `;
+            container.appendChild(newRow);
+        }
+    </script>
+</body>
+</html>
